@@ -1,4 +1,49 @@
-﻿# Craftsman Journal
+﻿# Craftsman Journal — completed student walkthrough
+
+This repository is the Craftsman Journal **after following all fourteen Laravel lessons**
+of the course exactly as written, on Windows with Laragon (PHP 8.3), Composer and
+PowerShell. It starts from the course's downloadable source and adds every lesson
+activity plus the practice exercises that change code. Use it to compare your own
+work, not to skip the lessons.
+
+| Lesson | What was added | Where |
+| --- | --- | --- |
+| 1 | `/lab/hello/{name?}` and `/lab/about` JSON routes | `routes/web.php` |
+| 2 | `LabPageController` with fixture entries and a summary endpoint | `app/Http/Controllers/LabPageController.php` |
+| 3 | Blade layout, footer partial, list and detail pages | `resources/views/lab/` |
+| 4 | Validation activity form with an optional summary | `LabFormController`, `lab/form.blade.php` |
+| 5 | `posts.summary` column migration and `/lab/database` | `database/migrations/`, `routes/web.php` |
+| 6 | Status filter for the entry list (practice branch) | `PostController@index`, `StatusFilterTest` |
+| 7 | Published entry count per author without extra queries | `PostController@index`, `AuthorPostCountTest` |
+| 8–11 | Browser and API activities on the supplied code (no new code) | `docs/lab-notes.md` |
+| 12 | Fixed-data Blade title search | `/lab/search`, `lab/search.blade.php` |
+| 13 | First feature test and two regression tests | `tests/Feature/` |
+| 14 | Local queue and scheduler rehearsal (no new code) | `docs/lab-notes.md` |
+
+Each lesson is its own commit, so `git log` reads as the course in order. Written
+answers for the practice tasks are in [docs/lab-notes.md](docs/lab-notes.md).
+
+### Run it
+
+```powershell
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+New-Item database/database.sqlite -ItemType File
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Open http://127.0.0.1:8000/posts. Sample accounts: `alice@example.test`,
+`bob@example.test` and `admin@example.test`, all with the password `password`
+(local sample data only). Run the 30 feature tests with `php artisan test`.
+
+---
+
+Original project notes:
+
+## Craftsman Journal
 
 A runnable Laravel 13 learning application for the English-only Craftsman Hub course. The course website is a separate React application; this directory is the Laravel project taught in Lessons 1–14.
 
