@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LabFormController;
 use App\Http\Controllers\LabPageController;
 use App\Http\Controllers\PostController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -57,3 +58,9 @@ Route::get('/lab/posts/{id}', [LabPageController::class, 'show'])
 Route::get('/lab/posts/{id}/summary', [LabPageController::class, 'summary'])
     ->whereNumber('id')
     ->name('lab.posts.summary');
+
+Route::get('/lab/forms', [LabFormController::class, 'create'])
+    ->name('lab.forms.create');
+
+Route::post('/lab/forms', [LabFormController::class, 'store'])
+    ->name('lab.forms.store');
