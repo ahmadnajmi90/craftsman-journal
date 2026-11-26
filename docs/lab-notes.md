@@ -19,3 +19,62 @@ commit for each lesson.
   `resources/views/posts/_form.blade.php` (the field, `old()` and
   `@error`), `posts/show.blade.php` (display it escaped), and a feature
   test.
+
+## Lesson 6: status filter (practice branch)
+
+`/posts?status=draft|published` is validated (anything else is rejected)
+and applied after the visibility rules, so guests never see drafts. The
+filter sits beside search and both survive pagination.
+`tests/Feature/StatusFilterTest.php` proves all four behaviours; the
+title-edit and invalid-body criteria are covered by `JournalTest`.
+
+## Lesson 7: author post counts
+
+The list eager-loads each author with `withCount()` limited to published
+entries, so a private draft count is never revealed and adding authors
+adds no queries (`tests/Feature/AuthorPostCountTest.php`). In the browser
+activity, `Laravel, Learning, laravel` became two tags, and removing tags
+from entry A never touched entry B.
+
+## Lesson 8: authentication checks
+
+- A registered password is stored as a 60-character bcrypt hash.
+- A wrong password shows one generic message and never refills the field.
+- Logout is a POST; afterwards `/posts/create` redirects to `/login`.
+- A reset link works once; reusing it shows "This password reset token
+  is invalid."
+- Registration cannot set `is_admin`.
+
+## Lesson 9: Bob against Alice's draft
+
+Bob's read, edit, update, delete and attachment requests all returned
+403 and the draft was unchanged. After publishing, guests could read it
+but Bob still could not edit it. The admin account could open and edit
+another author's entry.
+
+## Lesson 10: uploads
+
+Covers land in `storage/app/public/covers` with generated names and are
+reachable through the `public/storage` link; attachments land in
+`storage/app/private/attachments` and only the owner can download them.
+A text file named `.png` and an image over 2 MB were rejected. Removing,
+replacing and deleting all cleaned up the stored files.
+
+## Lesson 11: API status codes
+
+| Request | Status |
+| --- | --- |
+| No token | 401 |
+| Bob reads Alice's post | 403 |
+| Invalid body (nothing saved) | 422 |
+| Create | 201 |
+| Delete | 204 |
+| Revoked token | 401 |
+
+## Lesson 13: regression tests
+
+`tests/Feature/RegressionTest.php` fails if the visibility group is
+removed from the search query, and proves only the owner can download a
+private attachment, using faked storage and factory records. Still needs
+a browser check: the page layout, the file chooser and image preview,
+keyboard focus, and that the search form keeps its value after submit.
