@@ -73,3 +73,18 @@ Route::get('/lab/database', function () {
         'summary_column' => \Illuminate\Support\Facades\Schema::hasColumn('posts', 'summary'),
     ]);
 })->name('lab.database');
+
+// Append to routes/web.php; fully qualified names need no new imports.
+Route::get('/lab/search', function (\Illuminate\Http\Request $request) {
+    $data = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
+    $q = trim($data['q'] ?? '');
+    $posts = collect([
+        ['id' => 1, 'title' => 'Learning Laravel'],
+        ['id' => 2, 'title' => 'Testing a journal'],
+        ['id' => 3, 'title' => 'Laravel relationships'],
+    ])->filter(fn ($post) => $q === '' || \Illuminate\Support\Str::contains(
+        \Illuminate\Support\Str::lower($post['title']), \Illuminate\Support\Str::lower($q)
+    ));
+
+    return view('lab.search', compact('q', 'posts'));
+})->name('lab.search');
