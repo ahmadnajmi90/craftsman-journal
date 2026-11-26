@@ -64,3 +64,12 @@ Route::get('/lab/forms', [LabFormController::class, 'create'])
 
 Route::post('/lab/forms', [LabFormController::class, 'store'])
     ->name('lab.forms.store');
+
+Route::get('/lab/database', function () {
+    return response()->json([
+        'connection' => config('database.default'),
+        'users' => \App\Models\User::count(),
+        'posts' => \App\Models\Post::count(),
+        'summary_column' => \Illuminate\Support\Facades\Schema::hasColumn('posts', 'summary'),
+    ]);
+})->name('lab.database');
