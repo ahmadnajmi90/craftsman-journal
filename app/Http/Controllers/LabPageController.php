@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\View\View;
 
 class LabPageController extends Controller
 {
@@ -14,17 +15,17 @@ class LabPageController extends Controller
         ];
     }
 
-    public function index(): JsonResponse
+    public function index(): View
     {
-        return response()->json(array_values($this->entries()));
+        return view('lab.index', ['posts' => array_values($this->entries())]);
     }
 
-    public function show(int $id): JsonResponse
+    public function show(int $id): View
     {
         $posts = $this->entries();
         abort_unless(isset($posts[$id]), 404);
 
-        return response()->json($posts[$id]);
+        return view('lab.show', ['post' => $posts[$id]]);
     }
 
     public function summary(int $id): JsonResponse
