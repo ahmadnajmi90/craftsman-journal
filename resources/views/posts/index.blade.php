@@ -10,7 +10,7 @@
 </section>
 <section aria-labelledby="entries-heading">
     <div class="section-header"><div><p class="eyebrow">THE JOURNAL</p><h2 id="entries-heading">{{ request('mine') ? 'Your entries' : 'Latest entries' }}</h2></div>
-        <form class="search" method="GET" action="{{ route('posts.index') }}">@if(request('mine'))<input type="hidden" name="mine" value="1">@endif<label class="sr-only" for="q">Search titles</label><input id="q" name="q" type="search" placeholder="Find an idea…" value="{{ $search }}" maxlength="100"><button type="submit">Search</button></form>
+        <form class="search" method="GET" action="{{ route('posts.index') }}">@if(request('mine'))<input type="hidden" name="mine" value="1">@endif<label class="sr-only" for="q">Search titles</label><input id="q" name="q" type="search" placeholder="Find an idea…" value="{{ $search }}" maxlength="100"><label class="sr-only" for="status">Status</label><select id="status" name="status"><option value="">Any status</option><option value="published" @selected($status === 'published')>Published</option><option value="draft" @selected($status === 'draft')>Drafts</option></select><button type="submit">Search</button></form>
     </div>
     <div class="post-grid">
     @forelse ($posts as $post)

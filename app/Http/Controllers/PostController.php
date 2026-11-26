@@ -9,6 +9,7 @@ use App\Services\PostWriter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class PostController extends Controller
 {
@@ -20,11 +21,15 @@ class PostController extends Controller
         }
         $search = mb_substr(trim((string) $request->query('q', '')), 0, 100);
         $query->when($search !== '', fn ($query) => $query->where('title', 'like', '%'.$search.'%'));
+        $status = $request->validate([
+            'status' => ['nullable', Rule::in(['draft', 'published'])],
+        ])['status'] ?? null;
+        $query->when($status, fn ($query) => $query->where('status', $status));
         if ($request->query('mine') && $request->user()) {
             $query->where('user_id', $request->user()->id);
         }
 
-        return view('posts.index', ['posts' => $query->paginate(6)->withQueryString(), 'search' => $search]);
+        return view('posts.index', ['posts' => $query->paginate(6)->withQueryString(), 'search' => $search, 'status' => $status]);
     }
 
     public function show(Post $post)
