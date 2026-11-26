@@ -78,3 +78,13 @@ removed from the search query, and proves only the owner can download a
 private attachment, using faked storage and factory records. Still needs
 a browser check: the page layout, the file chooser and image preview,
 keyboard focus, and that the search form keeps its value after submit.
+
+## Lesson 14: local operations rehearsal
+
+The guard printed `local` / `database` / `log`. `journal:summary` queued
+one job for Alice, a bounded `queue:work` ran `SendJournalSummary` once
+with no failed jobs, and `laravel.log` holds the message to
+`alice@example.test` ("Hello Alice Morgan", 6 entries). `schedule:list`
+shows `journal:summary` every Monday at 08:00 UTC. Publishing on free
+hosting (Activity A) needs a hosting account and is not part of this
+repository.
