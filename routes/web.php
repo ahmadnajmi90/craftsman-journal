@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LabPageController;
 use App\Http\Controllers\PostController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
@@ -45,3 +46,14 @@ Route::get('/lab/about', function () {
         'goal' => 'Build and ship a Laravel journal in fourteen lessons.',
     ]);
 })->name('lab.about');
+
+Route::get('/lab/posts', [LabPageController::class, 'index'])
+    ->name('lab.posts.index');
+
+Route::get('/lab/posts/{id}', [LabPageController::class, 'show'])
+    ->whereNumber('id')
+    ->name('lab.posts.show');
+
+Route::get('/lab/posts/{id}/summary', [LabPageController::class, 'summary'])
+    ->whereNumber('id')
+    ->name('lab.posts.summary');
