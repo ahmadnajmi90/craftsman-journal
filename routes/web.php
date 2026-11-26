@@ -34,3 +34,14 @@ Route::middleware('auth')->group(function () {
     Route::resource('posts', PostController::class)->except(['index', 'show']);
 });
 Route::resource('posts', PostController::class)->only(['index', 'show']);
+
+Route::get('/lab/hello/{name?}', function (string $name = 'Artisan') {
+    return response()->json(['message' => "Hello, {$name}!"]);
+})->where('name', '[A-Za-z]+')->name('lab.hello');
+
+Route::get('/lab/about', function () {
+    return response()->json([
+        'app' => config('app.name'),
+        'goal' => 'Build and ship a Laravel journal in fourteen lessons.',
+    ]);
+})->name('lab.about');
