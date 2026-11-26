@@ -4,9 +4,13 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LabFormController;
 use App\Http\Controllers\LabPageController;
 use App\Http\Controllers\PostController;
+use App\Models\Post;
+use App\Models\User;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 Route::redirect('/', '/posts');
 Route::middleware('guest')->group(function () {
@@ -68,22 +72,21 @@ Route::post('/lab/forms', [LabFormController::class, 'store'])
 Route::get('/lab/database', function () {
     return response()->json([
         'connection' => config('database.default'),
-        'users' => \App\Models\User::count(),
-        'posts' => \App\Models\Post::count(),
-        'summary_column' => \Illuminate\Support\Facades\Schema::hasColumn('posts', 'summary'),
+        'users' => User::count(),
+        'posts' => Post::count(),
+        'summary_column' => Schema::hasColumn('posts', 'summary'),
     ]);
 })->name('lab.database');
 
-// Append to routes/web.php; fully qualified names need no new imports.
-Route::get('/lab/search', function (\Illuminate\Http\Request $request) {
+Route::get('/lab/search', function (Request $request) {
     $data = $request->validate(['q' => ['nullable', 'string', 'max:100']]);
     $q = trim($data['q'] ?? '');
     $posts = collect([
         ['id' => 1, 'title' => 'Learning Laravel'],
         ['id' => 2, 'title' => 'Testing a journal'],
         ['id' => 3, 'title' => 'Laravel relationships'],
-    ])->filter(fn ($post) => $q === '' || \Illuminate\Support\Str::contains(
-        \Illuminate\Support\Str::lower($post['title']), \Illuminate\Support\Str::lower($q)
+    ])->filter(fn ($post) => $q === '' || Str::contains(
+        Str::lower($post['title']), Str::lower($q)
     ));
 
     return view('lab.search', compact('q', 'posts'));
