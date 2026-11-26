@@ -15,7 +15,10 @@ class PostController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Post::with(['user', 'tags'])->latest();
+        $query = Post::with([
+            'user' => fn ($query) => $query->withCount(['posts' => fn ($query) => $query->where('status', 'published')]),
+            'tags',
+        ])->latest();
         if (! $request->user()?->is_admin) {
             $query->where(fn ($query) => $query->where('status', 'published')->when($request->user(), fn ($query, $user) => $query->orWhere('user_id', $user->id)));
         }

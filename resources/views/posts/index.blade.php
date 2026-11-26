@@ -18,7 +18,7 @@
             @if($post->cover_path)<a class="cover-link" href="{{ route('posts.show', $post) }}"><img class="cover" src="{{ Storage::disk('public')->url($post->cover_path) }}" alt="Cover for {{ $post->title }}" loading="lazy"></a>@else<div class="card-art art-{{ $loop->index % 3 }}" aria-hidden="true"><span>0{{ $loop->iteration }}</span><i></i></div>@endif
             <div class="card-body"><div class="tags">@foreach($post->tags as $tag)<span>{{ $tag->name }}</span>@endforeach @if($post->status === 'draft')<span class="draft">Private draft</span>@endif</div>
             <h3><a href="{{ route('posts.show', $post) }}">{{ $post->title }}</a></h3><p>{{ Str::limit($post->body, 130) }}</p>
-            <div class="card-meta"><span class="avatar">{{ mb_substr($post->user->name, 0, 1) }}</span><span>{{ $post->user->name }}<small>{{ $post->created_at->format('d M Y') }}</small></span><a class="read-link" aria-label="Read {{ $post->title }}" href="{{ route('posts.show', $post) }}">↗</a></div></div>
+            <div class="card-meta"><span class="avatar">{{ mb_substr($post->user->name, 0, 1) }}</span><span>{{ $post->user->name }}<small>{{ $post->created_at->format('d M Y') }} · {{ trans_choice('{0} no published entries yet|{1} :count published entry|[2,*] :count published entries', $post->user->posts_count) }}</small></span><a class="read-link" aria-label="Read {{ $post->title }}" href="{{ route('posts.show', $post) }}">↗</a></div></div>
         </article>
     @empty
         <div class="empty"><h3>No entries found.</h3><p>Try another search, or write your first entry.</p><a href="{{ route('posts.index') }}">Clear filters</a></div>
