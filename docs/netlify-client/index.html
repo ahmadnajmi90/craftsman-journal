@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Journal API client — deployment activity</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Laravel deployment · Activity C</p>
+      <h1>Your frontend, your Laravel API</h1>
+      <p class="intro">
+        This static page runs in your browser. Your PHP host runs Laravel; sign in with an account
+        you registered on that backend.
+      </p>
+      <section aria-labelledby="sign-in-heading">
+        <h2 id="sign-in-heading">Connect and sign in</h2>
+        <form id="login-form">
+          <label for="api-url">Laravel backend URL</label>
+          <input
+            id="api-url"
+            name="apiUrl"
+            type="url"
+            placeholder="https://your-account.alwaysdata.net"
+            required
+            aria-describedby="url-help"
+          />
+          <p id="url-help" class="help">
+            Use your own trusted HTTPS backend. Allow this frontend's exact origin in Laravel CORS.
+          </p>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <button id="sign-in" type="submit">Sign in and load posts</button>
+        </form>
+        <p class="help">
+          The API token stays in this page's memory. Refreshing requires another sign-in. Sign out
+          before closing to revoke the token.
+        </p>
+        <p id="status" role="status" aria-live="polite">
+          Enter your backend URL and account details.
+        </p>
+      </section>
+      <section aria-labelledby="posts-heading">
+        <div class="section-heading">
+          <h2 id="posts-heading">Your posts</h2>
+          <div class="actions">
+            <button id="refresh" type="button" disabled>Refresh posts</button>
+            <button id="sign-out" type="button" disabled>Sign out</button>
+          </div>
+        </div>
+        <p id="empty">Sign in to load the first page of posts.</p>
+        <ul id="posts" aria-label="Journal posts"></ul>
+      </section>
+      <footer>
+        Practice with non-sensitive coursework data. Create and edit entries through your Laravel
+        application's Blade pages.
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Log in — Craftsman Journal')
+@section('content')
+<section class="auth-page"><p class="eyebrow">WELCOME BACK</p><h1>Pick up where you left off.</h1><form action="{{ route('auth.authenticate') }}" method="POST">@csrf<div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="username" value="{{ old('email') }}" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required></div><label class="checkbox"><input type="checkbox" name="remember" value="1"> Remember me</label><button class="button" type="submit">Log in</button></form><p><a href="{{ route('password.request') }}">Forgot your password?</a></p><p class="muted">New here? <a href="{{ route('auth.register') }}">Create an account</a>.</p>@if(app()->environment('local'))<div class="demo-note"><strong>Local demo account</strong><br>alice@example.test · password<br>Seeded credentials are for local learning only.</div>@endif</section>
+@endsection

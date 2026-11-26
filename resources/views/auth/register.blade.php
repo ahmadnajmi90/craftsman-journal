@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Register — Craftsman Journal')
+@section('content')
+<section class="auth-page"><p class="eyebrow">MAKE ROOM FOR YOUR IDEAS</p><h1>Start your journal.</h1><form action="{{ route('auth.store') }}" method="POST">@csrf<div class="field"><label for="name">Name</label><input id="name" name="name" value="{{ old('name') }}" maxlength="100" autocomplete="name" required></div><div class="field"><label for="email">Email</label><input id="email" type="email" name="email" value="{{ old('email') }}" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" name="password" minlength="8" autocomplete="new-password" required></div><div class="field"><label for="password_confirmation">Confirm password</label><input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" required></div><button class="button" type="submit">Create account</button></form><p class="muted">Already have an account? <a href="{{ route('auth.login') }}">Log in</a>.</p></section>
+@endsection
